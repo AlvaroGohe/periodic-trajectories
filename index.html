@@ -1,0 +1,217 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Periodic trajectories in ellipses and ellipsoids</title>
+  <meta name="description" content="An interactive look at the trajectories of a ball on an elliptical table and of a laser in an ellipsoidal mirror chamber.">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><ellipse cx='16' cy='16' rx='15' ry='11' fill='%231d5c4a'/><path d='M2 16 25 8 13 26 13 6 25 24Z' fill='none' stroke='white' stroke-width='1.5'/></svg>">
+  <script type="module" crossorigin src="./assets/index-D98Yevki.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-CcCVbtfY.css">
+</head>
+<body>
+  <header>
+    <h1>Periodic trajectories in ellipses and ellipsoids</h1>
+    <nav role="tablist" aria-label="Views">
+      <button role="tab" id="tab-ellipse" aria-controls="view-ellipse">Ellipse</button>
+      <button role="tab" id="tab-ellipsoid" aria-controls="view-ellipsoid">Ellipsoid</button>
+      <button role="tab" id="tab-details" aria-controls="view-details">Details</button>
+    </nav>
+  </header>
+
+  <main>
+    <section id="view-ellipse" role="tabpanel" aria-labelledby="tab-ellipse">
+      <div class="stage">
+        <div class="view" id="table"></div>
+        <p class="status" id="e-status" aria-live="polite"></p>
+      </div>
+      <div class="controls">
+        <p class="hint">Drag the white ball along the cushion, or press anywhere on the table to aim.</p>
+        <fieldset>
+          <legend>Periodic trajectories</legend>
+          <div class="groups">
+            <span>Reflections</span><div class="chips" id="e-counts"></div>
+            <span id="e-kinds-label">Which one</span><div class="chips" id="e-kinds"></div>
+            <span>Special</span><div class="chips" id="e-special"></div>
+          </div>
+          <p class="note" id="e-note"></p>
+        </fieldset>
+        <div>
+          <label for="e-caustic">Caustic</label>
+          <div class="pics" id="e-caustic-pics"></div>
+          <input type="range" id="e-caustic" min="0" max="1" step="0.005">
+          <div class="bar" id="e-caustic-bar"></div>
+        </div>
+        <div>
+          <label for="e-shape">Shape of the table</label>
+          <div class="pics" id="e-shape-pics"></div>
+          <input type="range" id="e-shape" min="0.5" max="0.98" step="0.005">
+          <div class="bar plain" id="e-shape-bar"></div>
+        </div>
+        <label>Reflections <output id="e-nout"></output><input type="range" id="e-n" min="1" max="200" step="1"></label>
+        <div class="row">
+          <button class="primary" id="e-play">Play</button>
+          <label class="check"><input type="checkbox" id="e-show" checked> Show the caustic</label>
+        </div>
+      </div>
+      <article>
+        <h2>A ball on an elliptical table</h2>
+        <p>Consider a billiard table in the shape of an ellipse, and a ball that rolls on it without friction. Whenever it meets the cushion, the angle at which it leaves is equal to the angle at which it arrived. What does its trajectory look like after many reflections?</p>
+        <p>If you let the ball roll, you will see a curve appear that nobody has drawn. Every segment of the trajectory, prolonged if necessary, is tangent to this curve, which we call the <strong>caustic</strong>. It is always a conic with the same foci as the table, and there are three possibilities. If the first shot does not pass between the foci, then the caustic is a smaller ellipse, and the ball goes round the table for ever. If it does, then the caustic is a hyperbola, and the ball bounces from one side to the other. Finally, if the shot passes exactly through one focus, then it passes through the other focus after the next reflection, and so on.</p>
+        <h3>When does the trajectory close?</h3>
+        <p>In general, the ball never returns to its initial position with its initial direction. However, for some special caustics it does, and the buttons choose these caustics for you. There can be several with the same number of reflections: for example, a polygon with 5 sides can go round the table once, or twice like a five-pointed star. Choose one of them, and then move the ball. The polygon changes, but it remains closed, with the same number of sides. This is a consequence of a remarkable theorem of Poncelet: whether a trajectory closes depends only on its caustic, and not on the point at which we start.</p>
+        <p>The slider of the caustic shows where these special caustics are: its left part contains the ellipses, its right part contains the hyperbolas, and the numbers mark the caustics whose trajectories close. Now, change the shape of the table. The trajectories that go round the foci exist on every table, but those that pass between the foci do not. For example, the one with 4 reflections only exists if the long axis is more than √2 times the short one. The more reflections we allow, the rounder the table can be.</p>
+        <h3>Whispers and kidney stones</h3>
+        <p>The property of the foci also holds for the ellipsoid that we obtain by rotating the ellipse about its long axis. This is the principle behind some whispering galleries, where a person at one focus can hear somebody who whispers at the other. It is also used in medicine: in some of the machines that break kidney stones, a shock wave starts at one focus of a reflector, and the stone is placed at the other.</p>
+      </article>
+    </section>
+
+    <section id="view-ellipsoid" role="tabpanel" aria-labelledby="tab-ellipsoid" hidden>
+      <div class="stage">
+        <div class="view" id="chamber"></div>
+        <p class="status" id="s-status" aria-live="polite"></p>
+      </div>
+      <div class="controls">
+        <p class="hint">Drag the chamber to turn it, and scroll to come closer.</p>
+        <fieldset>
+          <legend>Periodic beams</legend>
+          <div class="chips labelled" id="s-periods"><span>Reflections</span></div>
+          <div class="chips labelled" id="s-types"><span>Caustics</span></div>
+          <div class="chips labelled" id="s-families"><span>Family</span></div>
+          <p class="note" id="s-note"></p>
+        </fieldset>
+        <div class="pickers">
+          <figure><figcaption>Caustics</figcaption><div id="s-caustics"></div></figure>
+          <figure><figcaption>Shape of the chamber</figcaption><div id="s-shape"></div></figure>
+        </div>
+        <p class="note">Drag the points. On the left, each position is a pair of caustics: it chooses the first one horizontally and the second one vertically. The circles are the periodic beams of this chamber, with their number of reflections: press one to choose it.</p>
+        <div class="pickers">
+          <figure><figcaption>Starting point</figcaption><div id="s-start"></div></figure>
+          <p class="note">The chamber seen from above. Drag the red point, where the beam starts. It must be in the coloured region: from the rest of the wall, no beam touches both caustics.</p>
+        </div>
+        <label>Reflections <output id="s-nout"></output><input type="range" id="s-n" min="1" max="500" step="1"></label>
+        <div class="row">
+          <button class="primary" id="s-play">Play</button>
+          <label class="check"><input type="checkbox" id="s-c1" checked> <i class="sw c1"></i>First caustic</label>
+          <label class="check"><input type="checkbox" id="s-c2" checked> <i class="sw c2"></i>Second caustic</label>
+          <label class="check"><input type="checkbox" id="s-glow" checked> Glow</label>
+        </div>
+        <p class="note" id="s-key" hidden>The white points are the reflections. The green and ochre points are those where the beam touches each caustic.</p>
+      </div>
+      <article>
+        <h2>A laser in a mirror chamber</h2>
+        <p>Now, imagine a closed chamber in the shape of an ellipsoid whose walls are perfect mirrors, and switch on a laser inside it. The beam obeys the same law as the ball on the table: the angle of reflection is equal to the angle of incidence. The only difference is that it has one more dimension in which to move.</p>
+        <p>As a consequence, one caustic is no longer enough. Every beam is tangent to <strong>two</strong> surfaces, which play the role of the conics with the same foci as the table (in mathematical terms, they are quadrics confocal with the chamber). Each of them can be a smaller ellipsoid, a hyperboloid of one sheet, which has the shape of a cooling tower, or a hyperboloid of two sheets, which looks like two separate bowls.</p>
+        <h3>How to read the diagram of the caustics</h3>
+        <p>Choosing a beam amounts to choosing its two caustics, and the diagram is a map of all the possible choices. Each point of the map represents a pair: its horizontal position determines the first caustic, and its vertical position determines the second one. The pictures on the boundary show the surface that we obtain at that position: the green ones are the first caustic, and the ochre ones are the second.</p>
+        <p>Not all the combinations are possible, and the four that are possible correspond to the four coloured regions. If you move the point inside a region, the two surfaces change little by little, but they remain of the same kind. If you cross a line, one of them becomes flat and then changes into a surface of another kind, and the beam starts to fill a different part of the chamber. One of the regions is only half a square because there both caustics are of the same kind, and exchanging them would give the same beam.</p>
+        <h3>When does the beam close?</h3>
+        <p>For the beam to close, both caustics must be the right ones at the same time. When you choose a number of reflections, we find, for the present shape of the chamber, the pairs of caustics for which the beam closes after that number of reflections. Each of these pairs is a single point in the diagram, marked with a small circle and its number of reflections, which shows how exceptional these beams are. As in the plane, closing depends only on the caustics: choose a periodic beam and move its starting point, and it will remain closed.</p>
+        <p>The shape of the chamber also matters. If it is close to a sphere, we find no beam of this kind that closes after 4, 5, 6, 7 or 8 reflections. When you choose one of these numbers, the triangle becomes a map: each colour corresponds to a number of families of such beams, and the grey shapes have none. For 8 reflections there can be up to 17 families, so each colour stands for several numbers. Cross the boundary of a region with the point, and you will see a beam appear or disappear. (Here we leave aside the beams that stay in a plane of symmetry, since they are trajectories on an elliptical table.)</p>
+        <p>Two families with the same number of reflections differ in the way in which the beam turns. While it is reflected, it also goes up and down, and round the chamber, and a closed beam does each of these things a whole number of times. Different numbers give different families.</p>
+        <p class="note">The condition that the caustics must satisfy is due to V. Dragović and M. Radnović, who also proved that there is at most one pair of caustics of each kind for each choice of these numbers. The regions of the triangle were studied by P. S. Casas and R. Ramírez-Ros. Every periodic beam that you see here has also been checked by following its reflections one by one.</p>
+      </article>
+    </section>
+
+    <section id="view-details" role="tabpanel" aria-labelledby="tab-details" hidden>
+      <article>
+        <h2>The mathematics behind the pictures</h2>
+        <p>In this page we explain why closed trajectories correspond to torsion points. For the ellipse, they are torsion points of an elliptic curve. For the ellipsoid, they are torsion points of the Jacobian of a curve of genus two. We assume that the reader is familiar with elliptic curves.</p>
+
+        <h3>The curve of an elliptical table</h3>
+        <p>Let <span class="tex">x_1^2/a+x_2^2/b=1</span> be the cushion, where <span class="tex">a>b>0</span>, and consider the conics with the same foci,</p>
+        <span class="tex block">\frac{x_1^2}{a-\lambda}+\frac{x_2^2}{b-\lambda}=1.</span>
+        <p>Every trajectory is tangent to one of them, its caustic, whose parameter we will denote by <span class="tex">\gamma</span>. Through a general point inside the table there pass two of these conics, and their parameters <span class="tex">\lambda_1,\lambda_2</span> are the elliptic coordinates of the point. The reason to use them is the following. By a theorem of Jacobi, along each segment of a trajectory we have</p>
+        <span class="tex block">\frac{d\lambda_1}{y_1}+\frac{d\lambda_2}{y_2}=0,\qquad y_i^2=(a-\lambda_i)(b-\lambda_i)(\gamma-\lambda_i).</span>
+        <p>Here we recognise the invariant differential of the elliptic curve</p>
+        <span class="tex block">E:\ y^2=(a-x)(b-x)(\gamma-x).</span>
+        <p>Therefore, the sum of the points <span class="tex">(\lambda_1,y_1)</span> and <span class="tex">(\lambda_2,y_2)</span> in <span class="tex">E</span> is constant along the segment.</p>
+        <p>We can see this with the group law. Recall that three points of <span class="tex">E</span> add up to <span class="tex">O</span> if and only if they are on a line. Hence the line through our two points meets <span class="tex">E</span> in a third point, which is minus their sum, and this third point does not move while the ball goes along the segment. In the following picture you can move the ball, and you will see the line turn around it.</p>
+      </article>
+
+      <div class="demo" id="d-law">
+        <figure><figcaption>The ball on the table</figcaption><div class="plot" id="d-ball"></div></figure>
+        <figure><figcaption>Its two points on <span class="tex">E</span></figcaption><div class="plot" id="d-line"></div></figure>
+        <div class="wide"><label for="d-where">Position of the ball</label><input type="range" id="d-where" min="0" max="4.999" step="0.001"></div>
+        <div class="wide row"><button class="primary" id="d-play">Play</button><span id="d-side" aria-live="polite"></span></div>
+        <p class="note wide">The two white points are <span class="tex">(\lambda_1,y_1)</span>, on the left, and <span class="tex">(\lambda_2,y_2)</span>, on the oval. The points 1 to 5 of the oval correspond to the five sides of the trajectory.</p>
+      </div>
+
+      <article>
+        <p>When the ball reaches the cushion, <span class="tex">\lambda_1=0</span> and <span class="tex">y_1</span> changes sign. Hence, if we denote by <span class="tex">P_0</span> the point <span class="tex">(0,\sqrt{ab\gamma})</span>, each reflection adds <span class="tex">2P_0</span> to the sum. In the picture, the line jumps to another fixed point. From this, we deduce that if the trajectory closes after <span class="tex">n</span> reflections, then <span class="tex">2nP_0=O</span>. In other words, <span class="tex">P_0</span> is a torsion point.</p>
+        <p>Note that this condition only depends on <span class="tex">a</span>, <span class="tex">b</span> and <span class="tex">\gamma</span>, and not on the point at which we start. This is the idea behind Poncelet's theorem. The precise statement also takes into account the symmetries of the table: the trajectories with caustic <span class="tex">\gamma</span> close after <span class="tex">n</span> reflections if and only if</p>
+        <span class="tex block">nP_0=\begin{cases}O&\text{if } n \text{ is even,}\\(\gamma,0)&\text{if } n \text{ is odd, and then the caustic is an ellipse.}\end{cases}</span>
+      </article>
+
+      <div class="demo" id="d-curve">
+        <figure><figcaption>The table</figcaption><div class="plot" id="d-table"></div></figure>
+        <figure><figcaption>The real points of <span class="tex">E</span></figcaption><div class="plot" id="d-real"></div></figure>
+        <figure><figcaption>The circle <span class="tex">\mathbb{R}/\mathbb{Z}</span></figcaption><div class="plot" id="d-round"></div></figure>
+        <div class="two"><label for="d-caustic">Caustic</label><input type="range" id="d-caustic" min="0.04" max="0.98" step="0.002"></div>
+        <div><span>Reflections</span><div class="chips" id="d-closed"></div></div>
+        <p class="status wide" id="d-estatus" aria-live="polite"></p>
+        <p class="note wide">The curve is drawn in the coordinates <span class="tex">u=1/(2-x)</span> and <span class="tex">v=yu^2</span>, where the long semi-axis of the table is 1, so that the point at infinity <span class="tex">O</span> is also in the picture. The number <span class="tex">k</span> marks the point <span class="tex">kP_0</span>, and the black points are <span class="tex">O</span> and the three points of order two. The multiples always stay in the oval of <span class="tex">O</span>, which as a group is the circle <span class="tex">\mathbb{R}/\mathbb{Z}</span>. In this circle, if the caustic is an ellipse and the trajectory closes after <span class="tex">n</span> reflections and <span class="tex">m</span> turns, then <span class="tex">P_0</span> is <span class="tex">\tfrac12-\tfrac mn</span>.</p>
+      </div>
+
+      <article>
+        <h3>A consequence over the rational numbers</h3>
+        <p>Suppose that <span class="tex">a</span>, <span class="tex">b</span> and <span class="tex">\gamma</span> are rational. If we multiply the three of them by <span class="tex">ab\gamma</span>, which only changes the size of the table, then <span class="tex">P_0</span> becomes a rational point. The three points of order two are also rational, so by Mazur's theorem, the torsion subgroup of <span class="tex">E(\mathbb{Q})</span> is <span class="tex">\mathbb{Z}/2\times\mathbb{Z}/2N</span> with <span class="tex">N\le4</span>. As a consequence, if <span class="tex">n</span> is the smallest number of reflections after which the trajectories close, then</p>
+        <span class="tex block">n\in\{3,4,6,8\}.</span>
+        <p>In particular, a table and a caustic with rational parameters never give a pentagon.</p>
+
+        <h3>The curve of a chamber</h3>
+        <p>For the ellipsoid <span class="tex">x_1^2/a_1+x_2^2/a_2+x_3^2/a_3=1</span>, with <span class="tex">a_1>a_2>a_3>0</span>, each beam has two caustics <span class="tex">\gamma_1&lt;\gamma_2</span>, each point has three elliptic coordinates, and Jacobi's theorem gives two relations:</p>
+        <span class="tex block">\sum_{i=1}^3\frac{d\lambda_i}{y_i}=0,\qquad \sum_{i=1}^3\frac{\lambda_i\,d\lambda_i}{y_i}=0.</span>
+        <p>Now, the points <span class="tex">(\lambda_i,y_i)</span> are in the curve</p>
+        <span class="tex block">C:\ y^2=(a_1-x)(a_2-x)(a_3-x)(\gamma_1-x)(\gamma_2-x),</span>
+        <p>which has genus two, and <span class="tex">dx/y</span> and <span class="tex">x\,dx/y</span> are a basis of its holomorphic differentials. The points of <span class="tex">C</span> do not form a group, but we can add them in its Jacobian <span class="tex">J</span>, which is an abelian surface. The same argument as before shows that each reflection changes the class of the sum of the three points by <span class="tex">2D</span>, where</p>
+        <span class="tex block">D=[P_0-P_\infty]\in J,\qquad P_0=\left(0,\sqrt{a_1a_2a_3\gamma_1\gamma_2}\right).</span>
+        <p>Therefore, if the beam closes, then <span class="tex">D</span> is a torsion point of <span class="tex">J</span>. The precise criterion is due to Dragović and Radnović. If we denote by <span class="tex">e_\gamma</span> the class of order two <span class="tex">[(\gamma,0)-P_\infty]</span>, then the beams close after <span class="tex">n</span> reflections in exactly three cases:</p>
+        <table>
+          <tr><th>Reflections</th><th>Caustics</th><th>Condition</th></tr>
+          <tr><td>odd</td><td>the first one is an ellipsoid</td><td><span class="tex">nD=e_{\gamma_1}</span></td></tr>
+          <tr><td>even</td><td>any type</td><td><span class="tex">nD=0</span></td></tr>
+          <tr><td>even</td><td>two hyperboloids of one sheet</td><td><span class="tex">nD=e_{\gamma_1}+e_{\gamma_2}</span></td></tr>
+        </table>
+
+        <h3>The torsion points in the picture</h3>
+        <p>We cannot draw an abelian surface, since it has four real dimensions. However, the point <span class="tex">D</span> is real, and it is in the connected component of <span class="tex">J(\mathbb{R})</span> that contains the origin. This component is a torus of dimension two, and we can draw it as a square whose opposite sides are glued. In order to find <span class="tex">D</span> in this square, suppose that the beam closes after <span class="tex">n</span> reflections, and that in the meantime <span class="tex">\lambda_2</span> and <span class="tex">\lambda_3</span> oscillate <span class="tex">m_1</span> and <span class="tex">m_2</span> times. If we integrate Jacobi's relations over the whole beam, we obtain</p>
+        <span class="tex block">D=\left(\frac12\Bigl(1-\frac{m_1}{n}\Bigr),\ \frac12\Bigl(1-\frac{m_2}{n}\Bigr)\right)\in(\mathbb{R}/\mathbb{Z})^2,</span>
+        <p>where the basis is given by the two bounded ovals of <span class="tex">C(\mathbb{R})</span>, with suitable orientations. Hence the winding numbers <span class="tex">(n,m_1,m_2)</span>, which distinguish the families in the ellipsoid tab, are the coordinates of a torsion point. For any other beam, the two quotients are replaced by real numbers, the frequencies of the beam.</p>
+        <p>In the following picture you can choose the beam by moving <span class="tex">D</span>. The small circles are the torsion points that correspond to at most 8 reflections.</p>
+      </article>
+
+      <div class="demo" id="d-torus">
+        <figure><figcaption>The beam</figcaption><div class="view" id="d-chamber"></div></figure>
+        <figure><figcaption>The real torus, with the multiples of <span class="tex">D</span></figcaption><div class="plot drag" id="d-square"></div></figure>
+        <p class="status wide" id="d-jstatus" aria-live="polite"></p>
+        <div><span>Caustics</span><div class="chips types" id="d-types"></div>
+          <p class="note">Drag the red point, which is <span class="tex">D</span>, inside the coloured region. The number <span class="tex">k</span> marks the point <span class="tex">kD</span>, and the crosses are the origin and the three points of order two of the torus.</p></div>
+        <figure><figcaption>Shape of the chamber</figcaption><div class="plot drag small" id="d-shape"></div>
+          <p class="note">This is the triangle of the ellipsoid tab: the corners are a needle, a flat round disc and, above, a sphere.</p></figure>
+      </div>
+
+      <article>
+        <h3>Why some chambers have no such beams</h3>
+        <p>The coloured region contains the points <span class="tex">D</span> that we obtain from all the pairs of caustics of one type in the chosen chamber. By a theorem of Dragović and Radnović, two different pairs of the same type give two different points. Therefore, a family with given winding numbers exists if and only if its torsion point is in the region, and in that case its pair of caustics is unique. If you change the shape of the chamber, the torsion points stay where they are, but the region moves. This is what the colours of the triangle in the ellipsoid tab count.</p>
+        <p>For example, when both caustics are hyperboloids of one sheet, the region is a triangle with a corner at the origin. If the chamber is close to a sphere, this triangle is very small, and it contains no torsion point of small order.</p>
+
+        <h3>Rational chambers</h3>
+        <p>We can also ask for chambers and caustics with rational parameters. In this case, all the points of order two of <span class="tex">J</span> are rational and, after a change of scale, <span class="tex">D</span> is a rational torsion point. For instance:</p>
+        <ul>
+          <li>For the ellipsoid with <span class="tex">(a_1,a_2,a_3)=(5,3,1)</span> and the caustics <span class="tex">(\gamma_1,\gamma_2)=(\tfrac78,\tfrac{105}{71})</span>, we have <span class="tex">6D=0</span>, and the beams close after 6 reflections.</li>
+          <li>For the ellipsoid with <span class="tex">(a_1,a_2,a_3)=(285600,106400,56525)</span> and the caustics <span class="tex">(54264,64600)</span>, we have <span class="tex">5D=e_{\gamma_1}</span>, and the beams close after 5 reflections. Here <span class="tex">D</span> has order 10.</li>
+        </ul>
+        <p>The second example has no analogue in the plane, since a rational table with a rational caustic never gives a trajectory with 5 reflections. For elliptic curves, Mazur's theorem tells us which torsion points are possible. However, no such theorem is known for abelian surfaces, and we do not know which numbers of reflections can occur for rational chambers with rational caustics.</p>
+
+        <h3>References</h3>
+        <ul>
+          <li>P. S. Casas and R. Ramírez-Ros, <a href="https://arxiv.org/abs/1004.5499">The frequency map for billiards inside ellipsoids</a>.</li>
+          <li>V. Dragović and M. Radnović, <a href="https://arxiv.org/abs/1804.02515">Periodic ellipsoidal billiard trajectories and extremal polynomials</a>.</li>
+          <li>R. Ramírez-Ros, <a href="https://arxiv.org/abs/1211.6557">On Cayley conditions for billiards inside ellipsoids</a>.</li>
+        </ul>
+      </article>
+    </section>
+  </main>
+</body>
+</html>

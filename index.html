@@ -7,8 +7,8 @@
   <meta name="description" content="An interactive look at the trajectories of a ball on an elliptical table and of a laser in an ellipsoidal mirror chamber.">
   <meta name="author" content="Alvaro Gonzalez Hernandez">
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><ellipse cx='16' cy='16' rx='15' ry='11' fill='%231d5c4a'/><path d='M2 16 25 8 13 26 13 6 25 24Z' fill='none' stroke='white' stroke-width='1.5'/></svg>">
-  <script type="module" crossorigin src="./assets/index-ri4vvBp5.js"></script>
-  <link rel="stylesheet" crossorigin href="./assets/index-BtRX2ndo.css">
+  <script type="module" crossorigin src="./assets/index-JjlexvtB.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-xzUkygBu.css">
 </head>
 <body>
   <header>
@@ -113,6 +113,7 @@
         <p>For the beam to close, both caustics must be the right ones at the same time. When you choose a number of reflections, we find, for the present shape of the chamber, the pairs of caustics for which the beam closes after that number of reflections. Each of these pairs is a single point in the diagram, marked with a small circle and its number of reflections, which shows how exceptional these beams are. As in the plane, closing depends only on the caustics: choose a periodic beam and move its starting point, and it will remain closed.</p>
         <p>The shape of the chamber also matters. If it is close to a sphere, we find no beam of this kind that closes after 4, 5, 6, 7 or 8 reflections. When you choose one of these numbers, the triangle becomes a map: each colour corresponds to a number of families of such beams, and the grey shapes have none. For 8 reflections there can be up to 17 families, so each colour stands for several numbers. Cross the boundary of a region with the point, and you will see a beam appear or disappear. (Here we leave aside the beams that stay in a plane of symmetry, since they are trajectories on an elliptical table.)</p>
         <p>Two families with the same number of reflections differ in the way in which the beam turns. While it is reflected, it also goes up and down, and round the chamber, and a closed beam does each of these things a whole number of times. Different numbers give different families.</p>
+        <p>In long and flat chambers there are many families, but some of them are almost degenerate. One of their caustics is nearly flat, the beam goes several times along almost the same line, and you will see fewer reflections than expected, because some of them nearly coincide. They are still different points, and the beam does close: we have checked examples of this with 50 digits.</p>
         <p class="note">The condition that the caustics must satisfy is due to V. Dragović and M. Radnović, who also proved that there is at most one pair of caustics of each kind for each choice of these numbers. The regions of the triangle were studied by P. S. Casas and R. Ramírez-Ros. Every periodic beam that you see here has also been checked by following its reflections one by one.</p>
       </article>
     </section>
@@ -151,7 +152,12 @@
         <figure><figcaption>The table</figcaption><div class="plot" id="d-table"></div></figure>
         <figure><figcaption>The real points of <span class="tex">E</span></figcaption><div class="plot" id="d-real"></div></figure>
         <figure><figcaption>The circle <span class="tex">\mathbb{R}/\mathbb{Z}</span></figcaption><div class="plot" id="d-round"></div></figure>
-        <div class="two"><label for="d-caustic">Caustic</label><input type="range" id="d-caustic" min="0.04" max="0.98" step="0.002"></div>
+        <div class="two">
+          <label for="d-caustic">Caustic</label>
+          <div class="pics" id="d-caustic-pics"></div>
+          <input type="range" id="d-caustic" min="0" max="1" step="0.002">
+          <div class="bar" id="d-caustic-bar"></div>
+        </div>
         <div><span>Reflections</span><div class="chips" id="d-closed"></div></div>
         <p class="status wide" id="d-estatus" aria-live="polite"></p>
         <p class="note wide">The curve is drawn in the coordinates <span class="tex">u=1/(2-x)</span> and <span class="tex">v=yu^2</span>, where the long semi-axis of the table is 1, so that the point at infinity <span class="tex">O</span> is also in the picture. The number <span class="tex">k</span> marks the point <span class="tex">kP_0</span>, and the black points are <span class="tex">O</span> and the three points of order two. The multiples always stay in the oval of <span class="tex">O</span>, which as a group is the circle <span class="tex">\mathbb{R}/\mathbb{Z}</span>. In this circle, if the caustic is an ellipse and the trajectory closes after <span class="tex">n</span> reflections and <span class="tex">m</span> turns, then <span class="tex">P_0</span> is <span class="tex">\tfrac12-\tfrac mn</span>.</p>
@@ -182,7 +188,7 @@
         <p>We cannot draw an abelian surface, since it has four real dimensions. However, the point <span class="tex">D</span> is real, and it is in the connected component of <span class="tex">J(\mathbb{R})</span> that contains the origin. This component is a torus of dimension two, and we can draw it as a square whose opposite sides are glued. In order to find <span class="tex">D</span> in this square, suppose that the beam closes after <span class="tex">n</span> reflections, and that in the meantime <span class="tex">\lambda_2</span> and <span class="tex">\lambda_3</span> oscillate <span class="tex">m_1</span> and <span class="tex">m_2</span> times. If we integrate Jacobi's relations over the whole beam, we obtain</p>
         <span class="tex block">D=\left(\frac12\Bigl(1-\frac{m_1}{n}\Bigr),\ \frac12\Bigl(1-\frac{m_2}{n}\Bigr)\right)\in(\mathbb{R}/\mathbb{Z})^2,</span>
         <p>where the basis is given by the two bounded ovals of <span class="tex">C(\mathbb{R})</span>, with suitable orientations. Hence the winding numbers <span class="tex">(n,m_1,m_2)</span>, which distinguish the families in the ellipsoid tab, are the coordinates of a torsion point. For any other beam, the two quotients are replaced by real numbers, the frequencies of the beam.</p>
-        <p>In the following picture you can choose the beam by moving <span class="tex">D</span>. The small circles are the torsion points that correspond to at most 8 reflections.</p>
+        <p>In the following picture you can choose the beam by moving <span class="tex">D</span>. The small circles are the torsion points that correspond to at most 8 reflections, with this number.</p>
       </article>
 
       <div class="demo" id="d-torus">
@@ -190,9 +196,10 @@
         <figure><figcaption>The real torus, with the multiples of <span class="tex">D</span></figcaption><div class="plot drag" id="d-square"></div></figure>
         <p class="status wide" id="d-jstatus" aria-live="polite"></p>
         <div><span>Caustics</span><div class="chips types" id="d-types"></div>
-          <p class="note">Drag the red point, which is <span class="tex">D</span>, inside the coloured region. The number <span class="tex">k</span> marks the point <span class="tex">kD</span>, and the crosses are the origin and the three points of order two of the torus.</p></div>
+          <span>Reflections</span><div class="chips" id="d-counts"></div>
+          <p class="note">Drag the red point, which is <span class="tex">D</span>, inside the coloured region. The small grey circles are torsion points, with the number of reflections of their beams. The number <span class="tex">k</span> in a white circle marks the point <span class="tex">kD</span>, and the crosses are the origin and the three points of order two of the torus.</p></div>
         <figure><figcaption>Shape of the chamber</figcaption><div class="plot drag small" id="d-shape"></div>
-          <p class="note">This is the triangle of the ellipsoid tab: the corners are a needle, a flat round disc and, above, a sphere.</p></figure>
+          <p class="note">Its colour is the number of families with the chosen number of reflections, as in the ellipsoid tab. The chosen torsion point gives a beam exactly in the chambers inside the dark line. The corners are a needle, a flat round disc and, above, a sphere.</p></figure>
       </div>
 
       <article>

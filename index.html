@@ -7,8 +7,8 @@
   <meta name="description" content="An interactive look at the trajectories of a ball on an elliptical table and of a laser in an ellipsoidal mirror chamber.">
   <meta name="author" content="Alvaro Gonzalez Hernandez">
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><ellipse cx='16' cy='16' rx='15' ry='11' fill='%231d5c4a'/><path d='M2 16 25 8 13 26 13 6 25 24Z' fill='none' stroke='white' stroke-width='1.5'/></svg>">
-  <script type="module" crossorigin src="./assets/index-JjlexvtB.js"></script>
-  <link rel="stylesheet" crossorigin href="./assets/index-xzUkygBu.css">
+  <script type="module" crossorigin src="./assets/index-VoFbXxLK.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-8N3VVgyc.css">
 </head>
 <body>
   <header>
@@ -72,8 +72,18 @@
 
     <section id="view-ellipsoid" role="tabpanel" aria-labelledby="tab-ellipsoid" hidden>
       <div class="stage">
-        <div class="view" id="chamber"></div>
-        <p class="status" id="s-status" aria-live="polite"></p>
+        <div class="framed">
+          <figure class="inset">
+            <figcaption>Starting point</figcaption>
+            <div id="s-start"></div>
+            <div>
+            <p>Drag the red point. It must stay in the coloured region: from the rest of the wall, no beam touches both caustics.</p>
+            <p>This is the chamber seen from above, and it turns with the camera.</p>
+            </div>
+          </figure>
+          <div class="view" id="chamber"></div>
+          <p class="status" id="s-status" aria-live="polite"></p>
+        </div>
       </div>
       <div class="controls">
         <p class="hint">Drag the chamber to turn it, and scroll to come closer.</p>
@@ -89,10 +99,6 @@
           <figure><figcaption>Shape of the chamber</figcaption><div id="s-shape"></div></figure>
         </div>
         <p class="note">Drag the points. On the left, each position is a pair of caustics: it chooses the first one horizontally and the second one vertically. The circles are the periodic beams of this chamber, with their number of reflections: press one to choose it.</p>
-        <div class="pickers">
-          <figure><figcaption>Starting point</figcaption><div id="s-start"></div></figure>
-          <p class="note">The chamber seen from above. Drag the red point, where the beam starts. It must be in the coloured region: from the rest of the wall, no beam touches both caustics.</p>
-        </div>
         <label>Reflections <output id="s-nout"></output><input type="range" id="s-n" min="1" max="500" step="1"></label>
         <div class="row">
           <button class="primary" id="s-play">Play</button>

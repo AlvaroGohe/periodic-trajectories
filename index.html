@@ -7,8 +7,28 @@
   <meta name="description" content="An interactive look at the trajectories of a ball on an elliptical table and of a laser in an ellipsoidal mirror chamber.">
   <meta name="author" content="Alvaro Gonzalez Hernandez">
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><ellipse cx='16' cy='16' rx='15' ry='11' fill='%231d5c4a'/><path d='M2 16 25 8 13 26 13 6 25 24Z' fill='none' stroke='white' stroke-width='1.5'/></svg>">
-  <script type="module" crossorigin src="./assets/index-VoFbXxLK.js"></script>
-  <link rel="stylesheet" crossorigin href="./assets/index-8N3VVgyc.css">
+  <script>
+    // Light or dark: the same setting as in the homepage, which is in the same domain. It is here to avoid a flash.
+    (() => {
+      const system = matchMedia("(prefers-color-scheme: dark)"), root = document.documentElement;
+      let chosen = null;
+      const read = () => { try { return localStorage.getItem("theme"); } catch { return chosen; } };
+      const apply = () => {
+        const t = read(), dark = t === "dark" || (t !== "light" && system.matches);
+        root.dataset.theme = dark ? "dark" : "light";
+      };
+      window.toggleTheme = () => {
+        chosen = root.dataset.theme === "dark" ? "light" : "dark";
+        try { localStorage.setItem("theme", chosen); } catch { /* only for this visit */ }
+        apply();
+      };
+      system.addEventListener("change", apply);
+      addEventListener("storage", apply);
+      apply();
+    })();
+  </script>
+  <script type="module" crossorigin src="./assets/index-iAaYnTUN.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-B5DqruPp.css">
 </head>
 <body>
   <header>
@@ -16,21 +36,30 @@
       <h1>Periodic trajectories in ellipses and ellipsoids</h1>
       <a class="author" href="https://alvarogohe.github.io/" title="Homepage of Alvaro Gonzalez Hernandez"><img src="./assets/author-Z2TAsQYo.jpg" width="40" height="40" alt="">Alvaro Gonzalez Hernandez</a>
     </div>
+    <div class="tabs">
     <nav role="tablist" aria-label="Views">
       <button role="tab" id="tab-ellipse" aria-controls="view-ellipse">Ellipse</button>
       <button role="tab" id="tab-ellipsoid" aria-controls="view-ellipsoid">Ellipsoid</button>
       <button role="tab" id="tab-details" aria-controls="view-details">Details</button>
     </nav>
+    <button id="theme" type="button" onclick="toggleTheme()" title="Light or dark" aria-label="Change between light and dark">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path class="moon" d="M20 14.5A8.5 8.5 0 0 1 9.5 4 8.5 8.5 0 1 0 20 14.5Z"/>
+        <path class="sun" d="M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8ZM12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>
+      </svg>
+    </button>
+    </div>
   </header>
 
   <main>
     <section id="view-ellipse" role="tabpanel" aria-labelledby="tab-ellipse">
+      <div class="app">
       <div class="stage">
         <div class="view" id="table"></div>
         <p class="status" id="e-status" aria-live="polite"></p>
       </div>
       <div class="controls">
-        <p class="hint">Drag the white ball along the cushion, or press anywhere on the table to aim.</p>
+        <p class="hint">Drag the white ball, or press on the table to aim.</p>
         <fieldset>
           <legend>Periodic trajectories</legend>
           <div class="groups">
@@ -40,23 +69,26 @@
           </div>
           <p class="note" id="e-note"></p>
         </fieldset>
-        <div>
+        <div class="extra">
           <label for="e-caustic">Caustic</label>
           <div class="pics" id="e-caustic-pics"></div>
           <input type="range" id="e-caustic" min="0" max="1" step="0.005">
           <div class="bar" id="e-caustic-bar"></div>
         </div>
-        <div>
+        <div class="extra">
           <label for="e-shape">Shape of the table</label>
           <div class="pics" id="e-shape-pics"></div>
           <input type="range" id="e-shape" min="0.5" max="0.98" step="0.005">
           <div class="bar plain" id="e-shape-bar"></div>
         </div>
-        <label>Reflections <output id="e-nout"></output><input type="range" id="e-n" min="1" max="200" step="1"></label>
+        <label class="extra">Reflections <output id="e-nout"></output><input type="range" id="e-n" min="1" max="200" step="1"></label>
         <div class="row">
           <button class="primary" id="e-play">Play</button>
           <label class="check"><input type="checkbox" id="e-show" checked> Show the caustic</label>
         </div>
+      </div>
+        <button class="options" type="button" aria-expanded="false">More options</button>
+        <button class="more" type="button">What is going on here? <span aria-hidden="true">↓</span></button>
       </div>
       <article>
         <h2>A ball on an elliptical table</h2>
@@ -67,26 +99,24 @@
         <p>The slider of the caustic shows where these special caustics are: its left part contains the ellipses, its right part contains the hyperbolas, and the numbers mark the caustics whose trajectories close. Now, change the shape of the table. The trajectories that go round the foci exist on every table, but those that pass between the foci do not. For example, the one with 4 reflections only exists if the long axis is more than √2 times the short one. The more reflections we allow, the rounder the table can be.</p>
         <h3>Whispers and kidney stones</h3>
         <p>The property of the foci also holds for the ellipsoid that we obtain by rotating the ellipse about its long axis. This is the principle behind some whispering galleries, where a person at one focus can hear somebody who whispers at the other. It is also used in medicine: in some of the machines that break kidney stones, a shock wave starts at one focus of a reflector, and the stone is placed at the other.</p>
+        <button class="back" type="button">Back to the picture <span aria-hidden="true">↑</span></button>
       </article>
     </section>
 
     <section id="view-ellipsoid" role="tabpanel" aria-labelledby="tab-ellipsoid" hidden>
+      <div class="app">
       <div class="stage">
         <div class="framed">
-          <figure class="inset">
-            <figcaption>Starting point</figcaption>
+          <figure class="inset extra">
+            <figcaption>Starting point <details class="help"><summary aria-label="About the starting point" title="Help">?</summary><div><p>Drag the red point. It must stay in the coloured region: from the rest of the wall, no beam touches both caustics.</p><p>This is the chamber seen from above, and it turns with the camera.</p></div></details></figcaption>
             <div id="s-start"></div>
-            <div>
-            <p>Drag the red point. It must stay in the coloured region: from the rest of the wall, no beam touches both caustics.</p>
-            <p>This is the chamber seen from above, and it turns with the camera.</p>
-            </div>
           </figure>
           <div class="view" id="chamber"></div>
           <p class="status" id="s-status" aria-live="polite"></p>
         </div>
       </div>
       <div class="controls">
-        <p class="hint">Drag the chamber to turn it, and scroll to come closer.</p>
+        <p class="hint">Drag the chamber to turn it, scroll to come closer.</p>
         <fieldset>
           <legend>Periodic beams</legend>
           <div class="chips labelled" id="s-periods"><span>Reflections</span></div>
@@ -94,19 +124,21 @@
           <div class="chips labelled" id="s-families"><span>Family</span></div>
           <p class="note" id="s-note"></p>
         </fieldset>
-        <div class="pickers">
-          <figure><figcaption>Caustics</figcaption><div id="s-caustics"></div></figure>
+        <div class="pickers extra">
+          <figure><figcaption>Caustics <details class="help"><summary aria-label="About the two diagrams" title="Help">?</summary><div><p>Drag the points. On the left, each position is a pair of caustics: it chooses the first one horizontally and the second one vertically. The circles are the periodic beams of this chamber, with their number of reflections: press one to choose it.</p></div></details></figcaption><div id="s-caustics"></div></figure>
           <figure><figcaption>Shape of the chamber</figcaption><div id="s-shape"></div></figure>
         </div>
-        <p class="note">Drag the points. On the left, each position is a pair of caustics: it chooses the first one horizontally and the second one vertically. The circles are the periodic beams of this chamber, with their number of reflections: press one to choose it.</p>
-        <label>Reflections <output id="s-nout"></output><input type="range" id="s-n" min="1" max="500" step="1"></label>
+        <label class="extra">Reflections <output id="s-nout"></output><input type="range" id="s-n" min="1" max="500" step="1"></label>
         <div class="row">
           <button class="primary" id="s-play">Play</button>
           <label class="check"><input type="checkbox" id="s-c1" checked> <i class="sw c1"></i>First caustic</label>
           <label class="check"><input type="checkbox" id="s-c2" checked> <i class="sw c2"></i>Second caustic</label>
           <label class="check"><input type="checkbox" id="s-glow" checked> Glow</label>
+          <details class="help" id="s-key" hidden><summary aria-label="About the points of the beam" title="Help">?</summary><div><p>The white points are the reflections. The green and ochre points are those where the beam touches each caustic.</p></div></details>
         </div>
-        <p class="note" id="s-key" hidden>The white points are the reflections. The green and ochre points are those where the beam touches each caustic.</p>
+      </div>
+        <button class="options" type="button" aria-expanded="false">More options</button>
+        <button class="more" type="button">What is going on here? <span aria-hidden="true">↓</span></button>
       </div>
       <article>
         <h2>A laser in a mirror chamber</h2>
@@ -121,6 +153,7 @@
         <p>Two families with the same number of reflections differ in the way in which the beam turns. While it is reflected, it also goes up and down, and round the chamber, and a closed beam does each of these things a whole number of times. Different numbers give different families.</p>
         <p>In long and flat chambers there are many families, but some of them are almost degenerate. One of their caustics is nearly flat, the beam goes several times along almost the same line, and you will see fewer reflections than expected, because some of them nearly coincide. They are still different points, and the beam does close: we have checked examples of this with 50 digits.</p>
         <p class="note">The condition that the caustics must satisfy is due to V. Dragović and M. Radnović, who also proved that there is at most one pair of caustics of each kind for each choice of these numbers. The regions of the triangle were studied by P. S. Casas and R. Ramírez-Ros. Every periodic beam that you see here has also been checked by following its reflections one by one.</p>
+        <button class="back" type="button">Back to the picture <span aria-hidden="true">↑</span></button>
       </article>
     </section>
 
@@ -166,7 +199,7 @@
         </div>
         <div><span>Reflections</span><div class="chips" id="d-closed"></div></div>
         <p class="status wide" id="d-estatus" aria-live="polite"></p>
-        <p class="note wide">The curve is drawn in the coordinates <span class="tex">u=1/(2-x)</span> and <span class="tex">v=yu^2</span>, where the long semi-axis of the table is 1, so that the point at infinity <span class="tex">O</span> is also in the picture. The number <span class="tex">k</span> marks the point <span class="tex">kP_0</span>, and the black points are <span class="tex">O</span> and the three points of order two. The multiples always stay in the oval of <span class="tex">O</span>, which as a group is the circle <span class="tex">\mathbb{R}/\mathbb{Z}</span>. In this circle, if the caustic is an ellipse and the trajectory closes after <span class="tex">n</span> reflections and <span class="tex">m</span> turns, then <span class="tex">P_0</span> is <span class="tex">\tfrac12-\tfrac mn</span>.</p>
+        <p class="note wide">The curve is drawn in the coordinates <span class="tex">u=1/(2-x)</span> and <span class="tex">v=yu^2</span>, where the long semi-axis of the table is 1, so that the point at infinity <span class="tex">O</span> is also in the picture. The number <span class="tex">k</span> marks the point <span class="tex">kP_0</span>, and the points without a number are <span class="tex">O</span> and the three points of order two. The multiples always stay in the oval of <span class="tex">O</span>, which as a group is the circle <span class="tex">\mathbb{R}/\mathbb{Z}</span>. In this circle, if the caustic is an ellipse and the trajectory closes after <span class="tex">n</span> reflections and <span class="tex">m</span> turns, then <span class="tex">P_0</span> is <span class="tex">\tfrac12-\tfrac mn</span>.</p>
       </div>
 
       <article>
@@ -203,9 +236,9 @@
         <p class="status wide" id="d-jstatus" aria-live="polite"></p>
         <div><span>Caustics</span><div class="chips types" id="d-types"></div>
           <span>Reflections</span><div class="chips" id="d-counts"></div>
-          <p class="note">Drag the red point, which is <span class="tex">D</span>, inside the coloured region. The small grey circles are torsion points, with the number of reflections of their beams. The number <span class="tex">k</span> in a white circle marks the point <span class="tex">kD</span>, and the crosses are the origin and the three points of order two of the torus.</p></div>
+          <p class="note">Drag the red point, which is <span class="tex">D</span>, inside the coloured region. The small grey circles are torsion points, with the number of reflections of their beams. The number <span class="tex">k</span> in a larger circle marks the point <span class="tex">kD</span>, and the crosses are the origin and the three points of order two of the torus.</p></div>
         <figure><figcaption>Shape of the chamber</figcaption><div class="plot drag small" id="d-shape"></div>
-          <p class="note">Its colour is the number of families with the chosen number of reflections, as in the ellipsoid tab. The chosen torsion point gives a beam exactly in the chambers inside the dark line. The corners are a needle, a flat round disc and, above, a sphere.</p></figure>
+          <p class="note">Its colour is the number of families with the chosen number of reflections, as in the ellipsoid tab. The chosen torsion point gives a beam exactly in the chambers inside the thick line. The corners are a needle, a flat round disc and, above, a sphere.</p></figure>
       </div>
 
       <article>
